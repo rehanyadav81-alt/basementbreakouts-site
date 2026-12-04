@@ -88,6 +88,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-h
 .hero h1{font-size:clamp(28px,3.4vw,44px);text-transform:none;line-height:1.05;margin-bottom:10px}
 .where{font-size:18px;color:var(--mute);margin:0 0 6px}
 .where b{color:var(--ink)}
+.venue-link{color:inherit;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.venue-link:hover{color:var(--teal)}
 .bill{font-weight:600;font-size:17px;margin:14px 0 26px;max-width:34em}
 .bill span:not(:last-child)::after{content:" / ";color:var(--teal)}
 .heroflyer{transform:rotate(2deg);justify-self:center;width:100%;max-width:440px;display:block;box-shadow:12px 12px 0 #00000059}
@@ -541,6 +543,12 @@ const photos=(dir,n)=>Array.from({length:n},(_,i)=>`img/${dir}/${String(i+1).pad
 const clips=(p,n)=>Array.from({length:n},(_,i)=>`vid/${p}-${i+1}`);
 
 // ===== EVENTS: add a show by adding one object. Upcoming vs past sorts itself by date. =====
+const VENUES = {
+  "Sugar Mouse NYC": "https://www.sugarmousenyc.com",
+  "Harry's Records": "https://www.instagram.com/harrysrecordsnj/",
+  "Unruly Collective": "https://unrulycollective.com"
+};
+const venueLink = v => VENUES[v] ? `<a class="venue-link" href="${esc(VENUES[v])}" target="_blank" rel="noopener">${esc(v)} ↗</a>` : esc(v);
 const EVENTS = [
   {id:"iparty",date:"2026-12-12",time:"6–10pm",type:"Show",title:"iParty with Basement Breakouts: A Y2K Night",
    venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",price:"$20 presale · $25 door",from:"$20",
@@ -592,7 +600,7 @@ const hero=document.getElementById("heroText");
 if(up[0]){const e=up[0];
   document.getElementById("heroDate").innerHTML=`${esc(fmt(e.date,{weekday:"short"}))} <em>${esc(fmt(e.date,{month:"short",day:"numeric"}))}</em>`;
   document.getElementById("heroTitle").textContent=e.title;
-  document.getElementById("heroWhere").innerHTML=`<b>${esc(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}${e.price?` · ${esc(e.price)}`:""}`;
+  document.getElementById("heroWhere").innerHTML=`<b>${venueLink(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}${e.price?` · ${esc(e.price)}`:""}`;
   document.getElementById("heroBill").innerHTML=e.lineup.map(([n])=>`<span>${esc(n)}</span>`).join("");
   document.getElementById("heroCtas").innerHTML=(e.tickets?stub(e):"")+`<a class="btn sm" href="#past">Past shows</a>`;
   const hi=document.getElementById("heroImg");hi.src=e.flyers[0];hi.alt=`Flyer: ${e.title}`;
@@ -634,9 +642,9 @@ function openShow(id){const e=EVENTS.find(x=>x.id===id);if(!e)return;
    <div class="intro">
      <div class="flyers">${e.flyers.map(f=>`<button type="button" class="zoom" data-src="${esc(f)}"><img src="${esc(f)}" alt="Flyer for ${esc(e.title)}"></button>`).join("")}</div>
      <div><span class="kicker">${esc(e.type)} · ${esc(fmt(e.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}</span>
-       <p class="where" style="margin-top:16px"><b>${esc(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}</p>
+       <p class="where" style="margin-top:16px"><b>${venueLink(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}</p>
        <p style="font-size:17px">${esc(e.blurb)}</p>${e.credit?`<p class="note">${esc(e.credit)}</p>`:""}
-       <div class="ctas" style="margin-top:18px">${e.link?`<a class="btn sm" href="${esc(e.link)}">See the post on Instagram</a>`:""}</div></div>
+       <div class="ctas" style="margin-top:18px">${VENUES[e.venue]?`<a class="btn sm" href="${esc(VENUES[e.venue])}" target="_blank" rel="noopener">${VENUES[e.venue].includes("instagram.com")?`${esc(e.venue)} on Instagram`:`Visit ${esc(e.venue)}`}</a>`:""}${e.link?`<a class="btn sm" href="${esc(e.link)}">See the post on Instagram</a>`:""}</div></div>
    </div>
    ${e.lineup.length?`<section><h4>Lineup</h4><div class="artists">${e.lineup.map(artistCard).join("")}</div></section>`:""}
    ${e.clips?`<section><h4>Clips from the night</h4><div class="clips">${e.clips.map(c=>`<video controls preload="none" playsinline poster="${esc(c)}.jpg" src="${esc(c)}.mp4"></video>`).join("")}</div></section>`:""}
