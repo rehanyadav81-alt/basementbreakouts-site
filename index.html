@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basement Breakouts</title>
+<meta name="description" content="Basement Breakouts creates events for growing artists in NYC and NJ. No pay to play. See our next show, get tickets, and browse past shows, artists, photos and clips.">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Basement Breakouts">
+<meta property="og:title" content="Basement Breakouts · Events for growing artists in NYC/NJ">
+<meta property="og:description" content="No pay to play. Next show: iParty with Basement Breakouts, Sat Dec 12 at Sugar Mouse NYC.">
+<meta property="og:image" content="https://basementbreakouts.com/thumb.jpg">
+<meta property="og:url" content="https://basementbreakouts.com/">
+<link rel="canonical" href="https://basementbreakouts.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a DIY show run by a family — direct, specific, no marketing gloss.
+   IDEA: the site is a gig-poster wall: flyers taped up, torn-paper bands, ticket stubs for buttons.
+   PICTURE: the real next-show flyer, taped, beside the date in huge type; a strip of real crowd photos.
+   COLOUR and TYPE: flat fields from the drummer-for-hire flyer — navy, teal wall, royal blue, lavender, paper white. Anton (as on the flyer) + Archivo.
+   LAYOUT: badge logo, next show first, photo strip, flyer wall, about on paper, team, work with us, contact. */
+:root{color-scheme:dark;--navy:#0b1030;--navy2:#141c4f;--ink:#f4f2ff;--mute:#b9c1e8;--teal:#2ec9cf;--blue:#2f5fe8;--lav:#cdbdff;--violet:#6b3fe0;--paper:#f1eee6;--dark:#0b1030;--line:#ffffff2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,72px);text-transform:uppercase}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:18px;max-width:38em;margin:14px 0 0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+
+/* buttons: hard-edged, stamped */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:2px solid var(--ink);background:var(--navy);color:var(--ink);font:800 16px Archivo,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;box-shadow:5px 5px 0 var(--teal);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--teal)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--teal)}
+.btn.solid{background:var(--ink);color:var(--dark)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px;box-shadow:4px 4px 0 var(--teal)}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* ticket stub */
+.stubwrap{display:inline-block;filter:drop-shadow(5px 5px 0 var(--teal));transition:transform .08s,filter .08s}
+.stubwrap:hover{transform:translate(-1px,-1px)}
+.stubwrap:active{transform:translate(5px,5px);filter:none}
+.stub{display:flex;align-items:stretch;text-decoration:none;color:var(--dark);background:var(--lav);font-family:Anton,sans-serif;text-transform:uppercase;
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.stub span{padding:14px 22px 14px 26px;font-size:22px;letter-spacing:.03em;display:flex;align-items:center}
+.stub b{font-weight:400;padding:14px 24px 14px 18px;border-left:2px dashed #0b103088;font-size:22px;display:flex;flex-direction:column;justify-content:center;line-height:1}
+.stub b small{font:700 11px Archivo,sans-serif;letter-spacing:.06em}
+
+/* nav + badge */
+nav{position:sticky;top:0;z-index:30;background:var(--navy);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:64px;flex-wrap:wrap}
+.badge{position:relative;align-self:flex-start;width:86px;height:86px;margin-bottom:-24px;border-radius:50%;background:#000;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--teal);display:block;flex:none;transform:rotate(-6deg);top:6px}
+.badge img{width:100%;height:100%;border-radius:50%}
+.wordmark{font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.links a{text-decoration:none;color:var(--mute);padding:12px 0}
+.links a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--teal)}
+
+/* torn edge */
+.tear{height:20px;margin-top:-19px;position:relative;z-index:2;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20'%3E%3Cpath d='M0 20V9L11 4L23 12L29 3L36 7L42 10L51 2L58 8L70 3L79 3L91 2L98 5L104 11L116 2L125 2L133 6L145 4L152 11L162 10L170 3L179 7L186 10L193 11L199 11L208 9L220 7L233 11L240 9V20Z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20'%3E%3Cpath d='M0 20V9L11 4L23 12L29 3L36 7L42 10L51 2L58 8L70 3L79 3L91 2L98 5L104 11L116 2L125 2L133 6L145 4L152 11L162 10L170 3L179 7L186 10L193 11L199 11L208 9L220 7L233 11L240 9V20Z'/%3E%3C/svg%3E") repeat-x;-webkit-mask-size:240px 20px;mask-size:240px 20px}
+
+/* tape */
+.taped{position:relative}
+.taped::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:118px;height:24px;margin-left:-59px;transform:rotate(-2.5deg);
+  background:linear-gradient(180deg,#ffffff5c 0,#ffffff2e 18%,#ffffff1f 55%,#ffffff33 100%);
+  box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff40,0 1px 2px #0000002e;
+  backdrop-filter:brightness(1.12) saturate(.9) blur(.3px);-webkit-backdrop-filter:brightness(1.12) saturate(.9) blur(.3px);
+  clip-path:polygon(100% 0.0%,97.8% 12.5%,100% 25.0%,97.8% 37.5%,100% 50.0%,97.8% 62.5%,100% 75.0%,97.8% 87.5%,100% 100.0%,0% 100.0%,2.2% 87.5%,0% 75.0%,2.2% 62.5%,0% 50.0%,2.2% 37.5%,0% 25.0%,2.2% 12.5%,0% 0.0%)}
+
+/* hero = next show */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:16px}
+.kicker{display:inline-block;background:var(--teal);color:var(--dark);font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;transform:rotate(-2deg)}
+.bigdate{font-family:Anton,sans-serif;white-space:nowrap;font-size:clamp(64px,9.5vw,136px);line-height:.88;text-transform:uppercase;margin:16px 0 6px;color:var(--ink)}
+.bigdate em{font-style:normal;color:var(--lav)}
+.hero h1{font-size:clamp(28px,3.4vw,44px);text-transform:none;line-height:1.05;margin-bottom:10px}
+.where{font-size:18px;color:var(--mute);margin:0 0 6px}
+.where b{color:var(--ink)}
+.bill{font-weight:600;font-size:17px;margin:14px 0 26px;max-width:34em}
+.bill span:not(:last-child)::after{content:" / ";color:var(--teal)}
+.heroflyer{transform:rotate(2deg);justify-self:center;width:100%;max-width:440px;display:block;box-shadow:12px 12px 0 #00000059}
+.heroflyer:hover{transform:rotate(0)}
+.mission{border-top:2px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.mission p{font-family:Anton,sans-serif;font-size:clamp(22px,2.6vw,32px);line-height:1.1;margin:0;max-width:28em;text-transform:uppercase}
+.mission p em{font-style:normal;color:var(--teal)}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--paper)}
+.strip img{width:100%;height:clamp(150px,18vw,260px);object-fit:cover;filter:saturate(1.05)}
+.stripcap{margin:0;background:var(--paper);color:var(--dark);padding:12px max(5vw,16px) 18px;font-weight:700;font-size:14px}
+
+/* coming up */
+.cu{background:var(--blue)}
+.cu-list{margin-top:24px;border-top:2px solid var(--ink)}
+.cu-row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink)}
+.cu-row .d{font-family:Anton,sans-serif;font-size:44px;line-height:.9;text-transform:uppercase}
+.cu-row h3{font-size:28px}
+.cu-row p{margin:4px 0 0;color:#e6e9ff}
+.cu-empty{font-size:18px;margin-top:20px}
+
+/* flyer wall */
+.wallband{background:var(--navy2)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.filters{display:flex;gap:0;flex-wrap:wrap;border:2px solid var(--ink)}
+.filters button{font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;min-height:44px;padding:0 18px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button:last-child{border-right:0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:48px 36px;margin-top:48px}
+.poster{background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.poster .pin{transition:transform .15s}
+.poster .art{aspect-ratio:4/5;overflow:hidden;box-shadow:8px 8px 0 #0000006b}
+.poster:nth-child(3n+1) .pin{transform:rotate(-1.6deg)}
+.poster:nth-child(3n+2) .pin{transform:rotate(1.2deg)}
+.poster:nth-child(3n) .pin{transform:rotate(-.6deg)}
+.poster:hover .pin{transform:rotate(0) translateY(-4px)}
+.poster .art img{width:100%;height:100%;object-fit:cover}
+.poster .cap{margin-top:16px;display:grid;gap:2px}
+.poster .cap small{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.poster .cap b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;line-height:1.05}
+.poster .cap span{color:var(--mute);font-size:14px}
+
+/* show dialog */
+dialog{width:min(1100px,94vw);max-height:92vh;border:2px solid var(--ink);padding:0;background:var(--navy);color:var(--ink);overflow:auto;box-shadow:10px 10px 0 var(--teal)}
+dialog::backdrop{background:#05081ccc}
+.dlg-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:var(--navy);border-bottom:2px solid var(--ink)}
+.dlg-top h3{font-size:clamp(24px,3vw,34px);text-transform:uppercase}
+.x{width:44px;height:44px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.dlg-body{padding:26px 22px;display:grid;gap:34px}
+.intro{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.intro .flyers{display:grid;gap:14px}
+.dlg-body h4{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0 0 14px}
+.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0;border-top:2px solid var(--line)}
+.artist{padding:16px 16px 16px 0;border-bottom:2px solid var(--line)}
+.artist b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+.artist .role{color:var(--teal);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.artist p{margin:6px 0 10px;color:var(--mute);font-size:15px}
+.ln{display:flex;flex-wrap:wrap;gap:16px}
+.ln a{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.gal button{padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:1}
+.gal button img{width:100%;height:100%;object-fit:cover}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.clips video{width:100%;background:#000;max-height:440px}
+.zoom{padding:0;border:0;background:none;cursor:zoom-in}
+.lightbox{width:auto;max-width:94vw;background:transparent;overflow:visible;border:0;box-shadow:none}
+.lightbox img{max-height:86vh;max-width:94vw}
+.lightbox .x{position:absolute;top:8px;right:8px;background:#000c}
+
+
+/* artist roster */
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 36px;margin-top:36px;border-top:2px solid var(--ink)}
+.act{padding:18px 0;border-bottom:2px solid var(--line);display:grid;gap:6px;align-content:start}
+.act b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1.05;text-transform:uppercase}
+.genre{display:inline-block;justify-self:start;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dark);background:var(--lav);padding:2px 8px;margin:4px 0 2px}
+.played{font-size:14px;color:var(--mute)}
+.played button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:3px}
+.played .soon{color:var(--teal);font-weight:700}
+.artist .genre{display:block;width:fit-content}
+
+/* about on paper */
+.about{background:var(--paper);color:var(--dark)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about p{font-size:18px;max-width:34em;margin:0 0 16px}
+.about .lede{font-family:Anton,sans-serif;font-size:clamp(28px,3.2vw,40px);line-height:1.18;margin:18px 0 20px;text-transform:uppercase}
+.about .lede em{font-style:normal;background:linear-gradient(transparent 58%,var(--teal) 58%,var(--teal) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.about .btn{border-color:var(--dark);background:var(--dark);color:var(--paper);box-shadow:5px 5px 0 var(--blue)}
+.about .pic{transform:rotate(1.5deg);box-shadow:10px 10px 0 #0b103033}
+.facts{list-style:none;padding:0;margin:22px 0 26px;border-top:2px solid var(--dark)}
+.facts li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:2px solid #0b103022;font-size:16px}
+.facts li b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase}
+
+/* team */
+.team-photo{margin:30px 0 40px;width:100%;max-height:520px;object-fit:cover;box-shadow:10px 10px 0 #00000059}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.member{border-top:4px solid var(--teal);padding-top:16px}
+.member:nth-child(2){border-color:var(--lav)}
+.member:nth-child(3){border-color:var(--blue)}
+.member h3{font-size:34px;text-transform:uppercase}
+.member .role{color:var(--teal);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:6px 0 12px}
+.member p{color:var(--mute);margin:0 0 14px}
+.member .flyer{margin:6px 0 18px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 #00000059;display:block}
+
+/* work with us */
+.work{background:var(--violet)}
+.tabs{display:flex;flex-wrap:wrap;margin:28px 0 0;border:2px solid var(--ink);width:fit-content;max-width:100%}
+.tabs button{font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;min-height:48px;padding:0 20px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--dark)}
+.formcard{background:var(--navy);border:2px solid var(--ink);border-top:0;padding:clamp(22px,3vw,34px);max-width:780px}
+.formcard h3{font-size:34px;text-transform:uppercase}
+.formcard > p{color:var(--mute);margin:8px 0 20px}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+input,select,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--navy2);border:2px solid #ffffff55;border-radius:0;padding:12px;min-height:50px;width:100%;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none}
+textarea{min-height:110px;resize:vertical}
+.req{color:var(--lav)}
+.status{font-weight:700;min-height:1.4em}
+.status.ok{color:var(--teal)}
+.status.err{color:#ffc2c2}
+
+/* contact */
+.contact{background:var(--teal);color:var(--dark)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.contact h2{font-size:clamp(48px,8vw,104px)}
+.contact p{font-size:19px;margin:10px 0 0;max-width:30em}
+.contact .btn{border-color:var(--dark);background:var(--dark);color:var(--ink);box-shadow:5px 5px 0 var(--paper)}
+.contact .btn.alt{background:var(--paper);color:var(--dark);box-shadow:5px 5px 0 var(--dark)}
+.contact .addr{font-weight:800;margin-top:14px}
+
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:2px solid var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{width:40px;height:40px;border-radius:50%;background:#000}
+
+/* mobile menu + sticky tickets (shown only on small screens) */
+.menu-btn{display:none;margin-left:auto;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--navy);color:var(--ink);font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;box-shadow:3px 3px 0 var(--teal);cursor:pointer}
+.menu{position:fixed;inset:0;z-index:60;background:var(--navy);padding:16px max(5vw,16px) 28px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.menu[hidden]{display:none}
+.menu-top{display:flex;justify-content:space-between;align-items:center}
+.menu-links{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.menu-links a{font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:2px solid var(--line)}
+.menu-links a:active{color:var(--teal)}
+.tixbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy);border-top:2px solid var(--ink);transform:translateY(110%);transition:transform .2s}
+.tixbar.on{transform:none}
+.tixbar[hidden]{display:none}
+.tixbar .when{font-family:Anton,sans-serif;font-size:20px;line-height:1;text-transform:uppercase}
+.tixbar .when{min-width:0}
+.tixbar .when small{display:block;font:600 12px Archivo,sans-serif;color:var(--mute);text-transform:none;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tixbar .stub span{font-size:17px;padding:10px 14px 10px 18px}
+.tixbar .stubwrap{filter:drop-shadow(3px 3px 0 var(--teal))}
+.roster-more{margin-top:22px;display:none}
+@media(max-width:760px){.roster-more:not([hidden]){display:flex}}
+
+@media(max-width:900px){
+  .hero .wrap,.about .wrap,.intro{grid-template-columns:minmax(0,1fr)}
+  .heroflyer{max-width:340px}
+  .team{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .intro .flyers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cu-row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1080px){
+  .links{display:none!important}
+  .menu-btn{display:inline-flex;align-items:center}
+  nav .wrap{flex-wrap:nowrap}
+}
+@media(max-width:760px){
+  nav .wrap{min-height:60px}
+  .badge{width:58px;height:58px;margin-bottom:-12px;top:5px}
+  .wordmark{font-size:17px;white-space:nowrap}
+  body.has-tixbar{padding-bottom:76px}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px;margin-top:34px}
+  .poster .art{box-shadow:5px 5px 0 #0000006b}
+  .poster .cap{margin-top:12px}
+  .poster .cap b{font-size:18px}
+  .poster .cap small{font-size:11px}
+  .poster .cap span{font-size:13px}
+  .taped::before{width:74px;height:20px;margin-left:-37px;top:-9px}
+  .roster.collapsed .act:nth-child(n+9){display:none}
+  .ln a{padding:10px 0;display:inline-block}
+  .ln{gap:6px 18px}
+  .played button{padding:6px 0}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .tabs button{padding:0 6px;font-size:12px;min-height:52px}
+  .formcard{max-width:none}
+  .member .flyer{max-width:340px}
+  .hero .wrap{padding-top:4px}
+  .bill{margin-bottom:22px}
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;box-shadow:none}
+  .dlg-top{padding:10px 14px}
+  .clips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .artists{grid-template-columns:minmax(0,1fr)}
+  .contact .ctas{width:100%}
+  .contact .btn{flex:1 1 200px}
+}
+@media(max-width:600px){
+  .badge{width:64px;height:64px;margin-bottom:-14px}
+  .wordmark{font-size:18px}
+  .links{gap:16px;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;font-size:13px}
+  .links a{flex:none}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  #genreFilters{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#genreFilters button{flex:none}
+  .dlg-body{padding:18px 14px}
+  .stub span,.stub b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="badge" href="#top" aria-label="Basement Breakouts home"><img src="img/logo-white.png" alt=""></a>
+    <a class="wordmark" href="#top">Basement Breakouts</a>
+    <div class="links">
+      <a href="#top">Next show</a><a href="#past">Past shows</a><a href="#artists">Artists</a><a href="#about">About</a><a href="#team">Team</a><a href="#work">Work with us</a><a href="#contact">Contact</a>
+    </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</nav>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-top"><span class="wordmark">Basement Breakouts</span><button type="button" class="x" id="menuClose" aria-label="Close menu">×</button></div>
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="#top">Next show</a><a href="#past">Past shows</a><a href="#artists">Artists</a><a href="#about">About</a><a href="#team">Team</a><a href="#work">Work with us</a><a href="#contact">Contact</a>
+  </nav>
+  <div id="menuTix"></div>
+  <p class="note">basementbreakouts@gmail.com · @basementbreakoutsbooking</p>
+</div>
+<div class="tixbar" id="tixbar" hidden></div>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div id="heroText">
+      <span class="kicker">Next show</span>
+      <div class="bigdate" id="heroDate"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="where" id="heroWhere"></p>
+      <p class="bill" id="heroBill"></p>
+      <div class="ctas" id="heroCtas"></div>
+    </div>
+    <a class="heroflyer taped" id="heroFlyer" href="#top"><img id="heroImg" alt=""></a>
+  </div>
+  <div class="wrap mission">
+    <p>Creating events for growing artists <em>and a community of individuals.</em></p>
+    <a class="btn sm" href="#about">No pay to play: how it works</a>
+  </div>
+</header>
+
+<div class="tear" style="background:var(--paper)"></div>
+<div class="strip" aria-label="Photos from our shows">
+  <img src="img/rising/02.jpg" alt="Band on stage at Rising South Asian Artists, Sugar Mouse NYC" loading="lazy">
+  <img src="img/halloween/03.jpg" alt="A fan cheering at the Halloween Cover Show" loading="lazy">
+  <img src="img/indie-sleaze/01.jpg" alt="Singer at Indie Sleaze Night" loading="lazy">
+  <img src="img/pedals/03.jpg" alt="The crowd at Pedals &amp; Petals, Unruly Collective" loading="lazy">
+  <img src="img/jam-oct/01.jpg" alt="A set at the Harry's Records open mic" loading="lazy">
+  <img src="img/halloween/01.jpg" alt="Guitarist at the Halloween Cover Show" loading="lazy">
+</div>
+<p class="stripcap">Sugar Mouse NYC · Unruly Collective, Brooklyn · Harry's Records, Belmar NJ</p>
+
+<section class="band cu" id="coming" hidden>
+  <div class="wrap">
+    <h2>Also coming up</h2>
+    <div class="cu-list" id="cuList"></div>
+  </div>
+</section>
+
+<section class="band wallband" id="past">
+  <div class="tear" style="background:var(--navy2);position:absolute;top:0;left:0;right:0;margin-top:-19px"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Past shows</h2><p class="lead">Click on a show for footage, photos and the lineup from the night.</p></div>
+      <div class="filters" role="group" aria-label="Filter past shows">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="Show" aria-pressed="false">Shows</button>
+        <button type="button" data-f="Open jam" aria-pressed="false">Open jams</button>
+      </div>
+    </div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+
+<section class="band" id="artists">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Artists who've played</h2><p class="lead">Check out our previous performers!</p></div>
+      <div class="filters" id="genreFilters" role="group" aria-label="Filter artists by genre"></div>
+    </div>
+    <div class="roster" id="roster"></div>
+    <div class="ctas roster-more" id="rosterMore" hidden><button type="button" class="btn sm" id="rosterMoreBtn"></button></div>
+  </div>
+</section>
+<div class="tear" style="background:var(--paper)"></div>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About us</h2>
+      <p class="lede">Our mission is to help new artists have <em>a space to perform.</em></p>
+      <p>We create events to showcase rising artists with no pressure on the artists to cover any upfront costs. All they need to do is show up and perform! By doing this, we're hoping to build a community that will come out to listen to new artists sharing their music.</p>
+      <ul class="facts">
+        <li><b>Artists</b><span>Never pay to play.</span></li>
+        <li><b>Flyers</b><span>Made by local artists, credited on every post.</span></li>
+        <li><b>Who</b><span>A family team: Rehan, Rhea and Mahesh.</span></li>
+      </ul>
+      <p>If you're interested in performing at one of our events, fill out our artist interest form. We're looking forward to putting on shows with you soon &lt;3</p>
+      <a class="btn" href="https://docs.google.com/forms/d/1kp4DkqnidTZMCA08Hclz_L5kQ-I9BqZ5Som9ghD8diU/viewform">Artist interest form</a>
+    </div>
+    <img class="pic" src="img/rising/01.jpg" alt="A band performing at our first show, Sugar Mouse NYC, March 2026" loading="lazy">
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="tear" style="background:var(--navy);position:absolute;top:0;left:0;right:0;margin-top:-19px"></div>
+  <div class="wrap">
+    <h2>Our team</h2>
+    <p class="lead">Basement Breakouts is a family team. We book the artists, find the flyer artists, deal with the venues and run the night.</p>
+    <img class="team-photo" src="img/team.jpg" alt="The Basement Breakouts family at our first show at Sugar Mouse NYC" loading="lazy">
+    <div class="team">
+      <article class="member">
+        <h3>Rehan Yadav</h3>
+        <div class="role">Founder and head organizer · Drummer</div>
+        <p>Rehan handles artist booking, flyer artists, video editing, Instagram and venue communication. He drums for ER and is a drummer for hire with 10+ years on stage: live shows, studio and remote drum tracks, and collabs in rock, R&amp;B, pop and funk across NYC, NJ and Philly. He also plays private events like birthday parties, weddings and engagements.</p>
+        <button type="button" class="zoom flyer" data-src="img/rehan-drummer.jpg"><img src="img/rehan-drummer.jpg" alt="Drummer for hire flyer: rehandoesdrums, DM for bookings and rates" loading="lazy"></button>
+        <div class="ln"><a href="https://www.instagram.com/rehandoesdrums/">@rehandoesdrums</a><a href="https://www.instagram.com/erbandofficial/">ER on Instagram</a></div>
+        <p class="note" style="margin-top:10px">Bookings and rates: rehandoesdrums@gmail.com</p>
+      </article>
+      <article class="member">
+        <h3>Rhea Yadav</h3>
+        <div class="role">Singer · Dancer · Actor · Rhea's Rhythm &amp; Moves</div>
+        <p>An Indian-American performer raised in Pennington, NJ, with a BFA in Acting from Ithaca College. A trained Kathak dancer since childhood, she blends acting and dance in her work and has headlined Basement Breakouts shows.</p>
+        <p>Through Rhea's Rhythm &amp; Moves she offers, for all ages: private voice lessons (pop, R&amp;B, rock, musical theatre) and private dance lessons and workshops (Bollywood, Kathak), on Zoom or in person at $40/hr with a free 30-minute trial; event and wedding choreography ($500); and live singing for restaurants, bars, weddings and private functions ($300 for the first 2 hours).</p>
+        <button type="button" class="zoom flyer" data-src="img/rhea-rhythm-moves.jpg"><img src="img/rhea-rhythm-moves.jpg" alt="Rhea's Rhythm and Moves flyer: voice and dance lessons, choreography and live event singing" loading="lazy"></button>
+        <div class="ln"><a href="https://www.rheayadav.com/rhythm-moves">Rhythm &amp; Moves</a><a href="https://www.rheayadav.com/">rheayadav.com</a><a href="https://www.instagram.com/rheayadavofficial/">Instagram</a></div>
+        <p class="note" style="margin-top:10px">Pricing and bookings: rheayadav07@gmail.com</p>
+      </article>
+      <article class="member">
+        <h3>Mahesh Yadav</h3>
+        <div class="role">Family team · President and CEO, Optima Global Solutions</div>
+        <p>Mahesh founded Optima Global Solutions in 2001, a New Jersey technology company working in AI, automation, custom software and strategic staffing that has made the Inc. 5000 list three times. He's part of the family team behind every Basement Breakouts event.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2>Work with us</h2>
+    <p class="lead" style="color:#ece6ff">Any level of experience is welcome, and no worries if you're just starting out.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-perform" aria-selected="true" aria-controls="p-perform">Perform</button>
+      <button type="button" role="tab" id="tab-flyer" aria-selected="false" aria-controls="p-flyer">Make a flyer</button>
+      <button type="button" role="tab" id="tab-media" aria-selected="false" aria-controls="p-media">Shoot a show</button>
+    </div>
+
+    <div class="formcard" role="tabpanel" id="p-perform" aria-labelledby="tab-perform">
+      <h3>Interested in performing?</h3>
+      <p>Fill out our artist interest form. Any level of experience is allowed, and no worries if you're just starting out.</p>
+      <div class="ctas"><a class="btn solid" href="https://docs.google.com/forms/d/1kp4DkqnidTZMCA08Hclz_L5kQ-I9BqZ5Som9ghD8diU/viewform">Open the artist interest form</a></div>
+      <p class="note" style="margin-top:16px">The form opens in Google Forms. Questions first? Email basementbreakouts@gmail.com or DM @basementbreakoutsbooking.</p>
+    </div>
+
+    <div class="formcard" role="tabpanel" id="p-flyer" aria-labelledby="tab-flyer" hidden>
+      <h3>Want to make a flyer?</h3>
+      <p>Every Basement Breakouts flyer is made by a local artist, and we credit you on every post. Send us your work.</p>
+      <div class="ctas"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSd83xlxmz1zKTrbFVG25quuYV07SoYKf4FQNdPXT2yom6CzBg/viewform">Open the flyer artist form</a></div>
+      <p class="note" style="margin-top:16px">The form opens in Google Forms. Questions first? Email basementbreakouts@gmail.com or DM @basementbreakoutsbooking.</p>
+    </div>
+
+    <div class="formcard" role="tabpanel" id="p-media" aria-labelledby="tab-media" hidden>
+      <h3>Want to shoot a show?</h3>
+      <p>We're always looking for photographers and videographers to capture the night.</p>
+      <div class="ctas"><a class="btn solid" href="https://forms.gle/6Jcd3oAVca3DVbvz9">Open the photo &amp; video form</a></div>
+      <p class="note" style="margin-top:16px">The form opens in Google Forms. Questions first? Email basementbreakouts@gmail.com or DM @basementbreakoutsbooking.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Say hi</h2>
+      <p>Venues, artists, flyer makers, photographers: email us or DM us on Instagram.</p>
+      <div class="addr">basementbreakouts@gmail.com · @basementbreakoutsbooking</div>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="mailto:basementbreakouts@gmail.com">Email us</a>
+      <a class="btn alt" href="https://ig.me/m/basementbreakoutsbooking">DM on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:12px"><img src="img/logo-white.png" alt="">© 2026 Basement Breakouts · Creating events for music lovers in NYC/NJ</span>
+    <a href="https://www.instagram.com/basementbreakoutsbooking/">Instagram</a>
+  </div>
+</footer>
+
+<dialog id="show" aria-labelledby="showTitle">
+  <div class="dlg-top"><h3 id="showTitle"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body" id="showBody"></div>
+</dialog>
+<dialog id="lb" class="lightbox" aria-label="Photo"><button class="x" type="button" data-close aria-label="Close">×</button><img id="lbImg" alt=""></dialog>
+
+<script>
+{
+const IG = "https://www.instagram.com/";
+const BB = IG + "basementbreakoutsbooking/";
+const ARTISTS = {
+  "Anu Mysore":{ig:"anumysore_",bio:"Actor, singer, choreographer and model whose credits include Monsoon Wedding, Drunk Bollywood and Bhangin' It.",links:[["Website","https://www.anumysore.com"]]},
+  "Teddybear":{ig:"teddybear.band",bio:"A five-piece New Jersey band: five bears, one dream."},
+  "Rhea Yadav":{ig:"rheayadavofficial",bio:"Singer, dancer, actor and choreographer from Pennington, NJ, and a trained Kathak dancer who blends acting and dance on stage.",links:[["Website","https://www.rheayadav.com"]]},
+  "Anika":{},
+  "ER":{ig:"erbandofficial",bio:"A dirty Jersey rock duo. Their Cover Tapes Vol. 1 is out now.",links:[["Listen","https://distrokid.com/hyperfollow/er15/cover-tapes-vol-1-new-brunswick"]]},
+  "The Great Googly Moogly":{ig:"justmoogly",links:[["Linktree","https://linktr.ee/thegreatgooglymoogly"]]},
+  "Hubbell Benson":{ig:"hubbellbenson",bio:"Musician who has played both a Basement Breakouts show and our Harry's Records open mic.",links:[["Linktree","https://linktr.ee/hubbellbenson"]]},
+  "Cereal Monogamy":{ig:"cerealtheband",bio:"A band that calls itself your mom's favorite band.",links:[["Linktree","https://linktr.ee/cerealmonogamy"]]},
+  "The Overlook":{ig:"theoverlookdmv",bio:"A band from the DMV that's \"just trying to play some music.\" Their single Rhino is streaming now.",links:[["Linktree","https://linktr.ee/theoverlookband"]]},
+  "Teyla":{ig:"teyyyla",bio:"NYC singer and musician. Her single Do You Feel the Same? is out now.",links:[["Listen","https://distrokid.com/hyperfollow/teyla/do-you-feel-the-same"]]},
+  "Anjali":{ig:"anjali_bunjali",bio:"Singer-songwriter splitting time between NJ, Portland and NYC. Her single Red Wine came out in November.",links:[["Linktree","https://linktr.ee/anjali_bunjali"]]},
+  "UMÉ":{ig:"justinumee",bio:"NYC music artist Justin Umé.",links:[["Links","https://beacons.ai/justinumee"]]},
+  "Sugar Engine":{ig:"sugarengineband",bio:"Punk band from Baltimore."},
+  "Suede Aces":{ig:"suedeaces",bio:"A rock, soul and blues band.",links:[["Website","https://suedeaces.com"]]},
+  "Star Shrek":{ig:"starshrekband"},
+  "Allison":{ig:"allisonisaband",links:[["Listen","https://distrokid.com/hyperfollow/allison51/allison"]]},
+  "Mardiana":{ig:"mardiana.x",links:[["Linktree","https://linktr.ee/mardiana.x"]]},
+  "Isabella Paris":{ig:"isabellaparismusic",bio:"Songwriter.",links:[["Linktree","https://linktr.ee/isabellaparismusic"]]},
+  "Jilly":{ig:"jillytheband",links:[["Linktree","https://linktr.ee/jillymusic"]]},
+  "Part Time Trauma":{ig:"parttimetrauma",bio:"NYC soft-hard rock band. Their EP Shattered On The Pavement is out on CD and cassette."},
+  "Reina Williams":{ig:"reinawilliamsmusic",bio:"Singer and musician whose EP What Life's Like is on Bandcamp.",links:[["Bandcamp","https://reinawilliams.bandcamp.com/album/what-lifes-like-ep"]]},
+  "Maroon":{ig:"maroonmo0d",bio:"An ethereal romantic producer and artist from NYC and the DMV."},
+  "Julia":{ig:"julesubudhi"},
+  "Liam MacCarrick":{ig:"choco.wafl",links:[["Bandcamp","https://liammaccarrick.bandcamp.com"]]},
+  "Sillybug":{}
+};
+
+
+// ===== Artist table (genre, website, Spotify, Instagram) — edit here to update every artist card =====
+const ARTIST_TABLE = {"Reina Williams": {"genre": "Reggae", "site": "", "spotify": "", "ig": "reinawilliamsmusic"}, "Anu Mysore": {"genre": "South Asian Fusion", "site": "https://www.anumysore.com/", "spotify": "https://open.spotify.com/artist/2mtyhnUO2wSuLtiAojvGes", "ig": "anumysore_"}, "Teddybear": {"genre": "Indie Rock", "site": "", "spotify": "", "ig": "teddybear.band"}, "Rhea Yadav": {"genre": "South Asian Fusion", "site": "https://www.rheayadav.com/rhythm-moves", "spotify": "", "ig": "rheasunshinee"}, "Anika": {"genre": "Indie Rock", "site": "", "spotify": "", "ig": "maybnyxx"}, "The Great Googly Moogly": {"genre": "Prog Rock", "site": "https://linktr.ee/thegreatgooglymoogly", "spotify": "https://open.spotify.com/artist/1F0weAwQ21D56ON7mbRPoy", "ig": "justmoogly"}, "ER": {"genre": "Dirty Rock", "site": "https://distrokid.com/hyperfollow/er15/cover-tapes-vol-1-new-brunswick", "spotify": "https://open.spotify.com/album/3LH8hhvkQNDIJNvpjhXE2d", "ig": "erbandofficial"}, "Hubbell Benson": {"genre": "Indie Rock", "site": "https://linktr.ee/hubbellbenson", "spotify": "https://open.spotify.com/artist/6WP9nmyuN0SE9hNxOh9Oud", "ig": "hubbellbenson"}, "Cereal Monogamy": {"genre": "Pop Rock", "site": "https://linktr.ee/cerealmonogamy", "spotify": "https://open.spotify.com/artist/4vwb1RngSbkXQTLpfSo25w", "ig": "cerealtheband"}, "The Overlook": {"genre": "Indie Rock", "site": "https://linktr.ee/theoverlookband", "spotify": "https://open.spotify.com/artist/4ihi9rTU35ObYSR5iJ4T6c", "ig": "theoverlookdmv"}, "UMÉ": {"genre": "R&B", "site": "https://beacons.ai/justinumee", "spotify": "https://open.spotify.com/artist/2cSG21P4B0RPbVf03wyu4n", "ig": "justinumee"}, "Teyla": {"genre": "Indie Rock", "site": "https://distrokid.com/hyperfollow/teyla/do-you-feel-the-same", "spotify": "https://open.spotify.com/artist/3YNPgpYMyfQ3KIcBHgX3Qr", "ig": "teyyyla"}, "Anjali": {"genre": "Pop Rock", "site": "https://linktr.ee/anjali_bunjali", "spotify": "https://open.spotify.com/artist/0398q6h9AKJSfRbxDcIXAh", "ig": "anjali_bunjali"}, "Sugar Engine": {"genre": "Indie Rock", "site": "", "spotify": "", "ig": "sugarengineband"}, "Suede Aces": {"genre": "Dirty Rock", "site": "https://suedeaces.com/", "spotify": "https://open.spotify.com/artist/5vNW0QDNuEgK7ZhTTtxgKk", "ig": "suedeaces"}, "Star Shrek": {"genre": "Pop Rock", "site": "", "spotify": "", "ig": "starshrekband"}, "Allison": {"genre": "Emo", "site": "https://distrokid.com/hyperfollow/allison51/allison", "spotify": "https://open.spotify.com/artist/5SHCUwzYgjC4cYPlRiS58e", "ig": "allisonisaband"}, "Untwisted": {"genre": "Emo", "site": "", "spotify": "https://open.spotify.com/artist/1WMcpVPGil2ttXITN2TJeb", "ig": "untwisted_band"}, "Jilly": {"genre": "Indie Rock", "site": "https://linktr.ee/jillymusic", "spotify": "https://open.spotify.com/artist/68PAu1I8lr2TMENXtKgEqQ", "ig": "jillytheband"}, "Mardiana": {"genre": "Pop", "site": "https://linktr.ee/mardiana.x", "spotify": "https://open.spotify.com/artist/3svIMmaQEnyipJfbbW6dyH", "ig": "mardiana.x"}, "Part Time Trauma": {"genre": "Pop Rock", "site": "https://hypeddit.com/vktg3x", "spotify": "https://open.spotify.com/artist/5SwLpo0fIYAzPZCSVqPzbx", "ig": "parttimetrauma"}};
+const siteLabel=u=>/linktr\.ee/.test(u)?"Linktree":/distrokid|hypeddit/.test(u)?"Listen":/beacons\.ai/.test(u)?"Links":"Website";
+for(const [n,t] of Object.entries(ARTIST_TABLE)){const a=ARTISTS[n]=ARTISTS[n]||{};
+  a.genre=t.genre||a.genre; if(t.ig)a.ig=t.ig;
+  if(t.site||t.spotify){a.links=[];if(t.site)a.links.push([siteLabel(t.site),t.site]);if(t.spotify)a.links.push(["Spotify",t.spotify]);}}
+
+const photos=(dir,n)=>Array.from({length:n},(_,i)=>`img/${dir}/${String(i+1).padStart(2,"0")}.jpg`);
+const clips=(p,n)=>Array.from({length:n},(_,i)=>`vid/${p}-${i+1}`);
+
+// ===== EVENTS: add a show by adding one object. Upcoming vs past sorts itself by date. =====
+const EVENTS = [
+  {id:"iparty",date:"2026-12-12",time:"6–10pm",type:"Show",title:"iParty with Basement Breakouts: A Y2K Night",
+   venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",price:"$20 presale · $25 door",from:"$20",
+   lineup:[["Rhea Yadav"],["Cereal Monogamy"],["Jilly"],["Mardiana"],["Part Time Trauma"],["Isabella Paris"]],
+   flyers:["img/flyer-iparty.jpg"],credit:"Flyer by @lmay6318",
+   tickets:"https://www.eventbrite.com/e/iparty-with-basement-breakouts-tickets-2004408969184?aff=ebdsoporgprofile",
+   blurb:"Six new indie pop artists from NYC, then we close the night with a Y2K hits cover set. Buy-one-get-one for the first ten ticket buyers."},
+  {id:"jam-oct",date:"2026-10-23",time:"7–10pm",type:"Open jam",title:"Open Mic & Jam Session",venue:"Harry's Records",address:"905 Main St, Belmar, NJ",
+   lineup:[["Liam MacCarrick","7:20"],["Reina Williams","7:40"],["Hubbell Benson","8:40"]],
+   flyers:["img/flyer-jam-oct.jpg","img/flyer-jam-oct-schedule.jpg"],photos:photos("jam-oct",7),clips:clips("jam-oct",2),
+   blurb:"Stripped-down, tiny-desk-style 20-minute sets from local artists, then the floor opened up for an open jam.",link:BB+"p/DfF5PLbFg3-/"},
+  {id:"halloween",date:"2026-10-09",time:"6–10pm",type:"Show",title:"Halloween Cover Show",venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",
+   lineup:[["ER","as Arctic Monkeys"],["Sugar Engine","as Weezer"],["Suede Aces","as Led Zeppelin"],["Star Shrek","as Green Day"],["Allison","as Joyce Manor"],["Untwisted"]],
+   flyers:["img/flyer-halloween.jpg"],photos:photos("halloween",7),clips:clips("halloween",3),credit:"Flyer by @dyslexirin · photos by @vergesocietyhq · filmed by @directionbyben",
+   blurb:"Our first Halloween cover show: a night of cover sets and a costume contest.",link:BB+"p/De2bsIOFiA1/"},
+  {id:"jam-aug",date:"2026-08-27",time:"7–10pm",type:"Open jam",title:"Open Jam #2 at Harry's Records",venue:"Harry's Records",address:"905 Main St, Belmar, NJ",lineup:[],
+   flyers:["img/flyer-jam-aug.jpg"],photos:photos("jam-aug",4),clips:clips("jam-aug",2),
+   blurb:"Our second open jam at Harry's. Bring an instrument, meet other musicians, and play.",link:BB+"p/DcyhnZOFiNP/"},
+  {id:"sleaze",date:"2026-08-01",time:"6–10pm",type:"Show",title:"Indie Sleaze Night",venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",
+   lineup:[["Rhea Yadav","headliner"],["The Overlook"],["UMÉ"],["Teyla"],["Anjali"]],
+   flyers:["img/flyer-indie-sleaze.jpg"],photos:photos("indie-sleaze",7),clips:clips("sleaze",3),
+   tickets:"https://www.eventbrite.com/e/1991962353020",
+   blurb:"Five new indie artists, closing with a cover set of indie sleaze hits from Peach Pit to The Strokes.",link:BB+"p/DZxgbb-xSy7/"},
+  {id:"jam-jun",date:"2026-06-27",time:"7–10pm",type:"Open jam",title:"Open Jam + ER & Friends",venue:"Harry's Records",address:"905 Main St, Belmar, NJ",
+   lineup:[["ER","Peach Pit vs The Backseat Lovers set"]],
+   flyers:["img/flyer-jam-jun.jpg","img/flyer-er-friends.jpg"],photos:photos("jam-jun",2),clips:clips("jam-jun",2),
+   blurb:"Our first open jam at Harry's Records, free to attend, with ER playing a Peach Pit vs The Backseat Lovers set at 8:15.",link:BB+"p/DamB6X6FheM/"},
+  {id:"pedals",date:"2026-05-09",time:"Doors 7pm · music 8pm",type:"Show",title:"Pedals & Petals",venue:"Unruly Collective",address:"200 Cooper St, Brooklyn, NY",
+   lineup:[["The Great Googly Moogly"],["ER"],["Hubbell Benson"],["Cereal Monogamy"]],
+   flyers:["img/flyer-pedals.jpg"],photos:photos("pedals",8),clips:clips("pedals",3),
+   blurb:"Our second show and our first in Brooklyn.",link:BB+"p/DYe8n7XjUHT/"},
+  {id:"rising",date:"2026-03-14",time:"6–10pm",type:"Show",title:"Rising South Asian Artists",venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",
+   lineup:[["Anika","6:00"],["Teddybear","6:45"],["ER","7:40 · special guest"],["Rhea Yadav","8:10"],["Anu Mysore","9:00"]],
+   flyers:["img/flyer-rising.jpg"],photos:photos("rising",8),clips:clips("rising",3),
+   blurb:"Where it all started: our first show, a Bollywood-meets-rock night with a Pi Day giveaway.",link:BB+"p/DWZEoHZjpcU/"}
+];
+
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();
+const endOf=d=>new Date(d+"T23:59:59");
+const fmt=(d,o)=>new Date(d+"T12:00:00").toLocaleDateString("en-US",o);
+const up=EVENTS.filter(e=>endOf(e.date)>=now).sort((a,b)=>a.date.localeCompare(b.date));
+const past=EVENTS.filter(e=>endOf(e.date)<now).sort((a,b)=>b.date.localeCompare(a.date));
+const stub=(e,label)=>`<span class="stubwrap"><a class="stub" href="${esc(e.tickets)}"><span>${esc(label||"Get tickets")}</span>${e.from?`<b><small>from</small>${esc(e.from)}</b>`:""}</a></span>`;
+
+// hero: next show
+const hero=document.getElementById("heroText");
+if(up[0]){const e=up[0];
+  document.getElementById("heroDate").innerHTML=`${esc(fmt(e.date,{weekday:"short"}))} <em>${esc(fmt(e.date,{month:"short",day:"numeric"}))}</em>`;
+  document.getElementById("heroTitle").textContent=e.title;
+  document.getElementById("heroWhere").innerHTML=`<b>${esc(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}${e.price?` · ${esc(e.price)}`:""}`;
+  document.getElementById("heroBill").innerHTML=e.lineup.map(([n])=>`<span>${esc(n)}</span>`).join("");
+  document.getElementById("heroCtas").innerHTML=(e.tickets?stub(e):"")+`<a class="btn sm" href="#past">Past shows</a>`;
+  const hi=document.getElementById("heroImg");hi.src=e.flyers[0];hi.alt=`Flyer: ${e.title}`;
+  document.getElementById("heroFlyer").href=e.tickets||"#top";
+  if(e.credit){const n=document.createElement("p");n.className="note";n.style.marginTop="18px";n.textContent=e.blurb+" "+e.credit;hero.appendChild(n);}
+} else {
+  document.getElementById("heroDate").textContent="Soon";
+  document.getElementById("heroTitle").textContent="Our next show drops on Instagram first.";
+  document.getElementById("heroCtas").innerHTML=`<a class="btn solid" href="${BB}">Follow @basementbreakoutsbooking</a>`;
+  document.getElementById("heroFlyer").hidden=true;
+}
+
+// also coming up
+if(up.length>1){document.getElementById("coming").hidden=false;
+  document.getElementById("cuList").innerHTML=up.slice(1).map(e=>`<div class="cu-row"><div class="d">${esc(fmt(e.date,{month:"short",day:"numeric"}))}</div>
+   <div><h3>${esc(e.title)}</h3><p>${esc(e.venue)} · ${esc(e.time)}</p></div>${e.tickets?stub(e,"Tickets"):""}</div>`).join("");}
+
+// flyer wall
+const wall=document.getElementById("wall");
+const drawWall=f=>{wall.innerHTML=past.filter(e=>f==="all"||e.type===f).map(e=>`<button type="button" class="poster" data-ev="${esc(e.id)}">
+  <div class="pin taped"><div class="art"><img src="${esc(e.flyers[0])}" alt="Flyer for ${esc(e.title)}" loading="lazy"></div></div>
+  <div class="cap"><small>${esc(e.type)} · ${esc(fmt(e.date,{month:"short",day:"numeric",year:"numeric"}))}</small><b>${esc(e.title)}</b><span>${esc(e.venue)}</span></div></button>`).join("");};
+drawWall("all");
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawWall(b.dataset.f);}));
+wall.addEventListener("click",ev=>{const b=ev.target.closest("[data-ev]");if(b)openShow(b.dataset.ev);});
+
+// show page
+const dlg=document.getElementById("show"),lb=document.getElementById("lb");
+const zoomTo=src=>{document.getElementById("lbImg").src=src;lb.showModal();};
+const artistCard=([name,role])=>{const a=ARTISTS[name]||{};const links=[];
+  if(a.ig)links.push(["Instagram",IG+a.ig+"/"]);(a.links||[]).forEach(l=>links.push(l));
+  return `<div class="artist"><b>${esc(name)}</b>${a.genre?`<span class="genre">${esc(a.genre)}</span>`:""}${role?`<span class="role">${esc(role)}</span>`:""}
+  ${a.bio?`<p>${esc(a.bio)}</p>`:""}
+  ${a.video?`<video controls preload="none" playsinline src="${esc(a.video)}.mp4" poster="${esc(a.video)}.jpg"></video>`:""}
+  ${links.length?`<div class="ln">${links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`:""}</div>`;};
+function openShow(id){const e=EVENTS.find(x=>x.id===id);if(!e)return;
+  document.getElementById("showTitle").textContent=e.title;
+  document.getElementById("showBody").innerHTML=`
+   <div class="intro">
+     <div class="flyers">${e.flyers.map(f=>`<button type="button" class="zoom" data-src="${esc(f)}"><img src="${esc(f)}" alt="Flyer for ${esc(e.title)}"></button>`).join("")}</div>
+     <div><span class="kicker">${esc(e.type)} · ${esc(fmt(e.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}</span>
+       <p class="where" style="margin-top:16px"><b>${esc(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}</p>
+       <p style="font-size:17px">${esc(e.blurb)}</p>${e.credit?`<p class="note">${esc(e.credit)}</p>`:""}
+       <div class="ctas" style="margin-top:18px">${e.link?`<a class="btn sm" href="${esc(e.link)}">See the post on Instagram</a>`:""}</div></div>
+   </div>
+   ${e.lineup.length?`<section><h4>Lineup</h4><div class="artists">${e.lineup.map(artistCard).join("")}</div></section>`:""}
+   ${e.clips?`<section><h4>Clips from the night</h4><div class="clips">${e.clips.map(c=>`<video controls preload="none" playsinline poster="${esc(c)}.jpg" src="${esc(c)}.mp4"></video>`).join("")}</div></section>`:""}
+   ${e.photos?`<section><h4>Gallery</h4><div class="gal">${e.photos.map((p,i)=>`<button type="button" class="zoom" data-src="${esc(p)}" aria-label="Open photo ${i+1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div></section>`:""}`;
+  dlg.showModal();dlg.scrollTop=0;if(location.hash!=="#show-"+id)history.replaceState(null,"","#show-"+id);}
+dlg.addEventListener("click",ev=>{const z=ev.target.closest(".zoom");if(z){zoomTo(z.dataset.src);return;}
+  if(ev.target.closest("[data-close]")||ev.target===dlg)dlg.close();});
+dlg.addEventListener("close",()=>{dlg.querySelectorAll("video").forEach(v=>v.pause());if(location.hash.startsWith("#show-"))history.replaceState(null,"","#past");});
+lb.addEventListener("click",ev=>{if(ev.target.closest("[data-close]")||ev.target===lb)lb.close();});
+document.getElementById("team").addEventListener("click",ev=>{const z=ev.target.closest(".zoom");if(z)zoomTo(z.dataset.src);});
+const fromHash=()=>{const m=location.hash.match(/^#show-([a-z0-9-]+)$/);if(m)openShow(m[1]);};
+fromHash();window.addEventListener("hashchange",fromHash);
+
+
+// artist roster
+{const played={};
+ [...EVENTS].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>e.lineup.forEach(([n])=>{(played[n]=played[n]||[]).push(e);}));
+ const names=Object.keys(played).sort((a,b)=>a.replace(/^The /,"").localeCompare(b.replace(/^The /,"")));
+ const genres=[...new Set(names.map(n=>(ARTISTS[n]||{}).genre).filter(Boolean))].sort();
+ const gf=document.getElementById("genreFilters"),ro=document.getElementById("roster");
+ gf.innerHTML=["All",...genres].map((g,i)=>`<button type="button" data-g="${esc(g)}" aria-pressed="${i===0}">${esc(g)}</button>`).join("");
+ const draw=g=>{ro.innerHTML=names.filter(n=>g==="All"||(ARTISTS[n]||{}).genre===g).map(n=>{const a=ARTISTS[n]||{};const links=[];
+   if(a.ig)links.push(["Instagram",IG+a.ig+"/"]);(a.links||[]).forEach(l=>links.push(l));
+   const pst=played[n].filter(e=>endOf(e.date)<now),upc=played[n].filter(e=>endOf(e.date)>=now);
+   const shows=(pst.length?`<div class="played">Played: ${pst.map(e=>`<button type="button" data-ev="${esc(e.id)}">${esc(e.title)}</button>`).join(", ")}</div>`:"")
+     +(upc.length?`<div class="played">Playing: ${upc.map(e=>`<span class="soon">${esc(e.title)} · ${esc(fmt(e.date,{month:"short",day:"numeric"}))}</span>`).join(", ")}</div>`:"");
+   return `<div class="act"><b>${esc(n)}</b>${a.genre?`<span class="genre">${esc(a.genre)}</span>`:""}${shows}${links.length?`<div class="ln">${links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("")}</div>`:""}</div>`;}).join("");};
+ const more=document.getElementById("rosterMore"),moreBtn=document.getElementById("rosterMoreBtn");
+ const collapse=g=>{const n=ro.children.length;const c=g==="All"&&n>8;ro.classList.toggle("collapsed",c);more.hidden=!c;moreBtn.textContent=`Show all ${n} artists`;};
+ draw("All");collapse("All");
+ moreBtn.addEventListener("click",()=>{ro.classList.remove("collapsed");more.hidden=true;});
+ gf.addEventListener("click",ev=>{const b=ev.target.closest("[data-g]");if(!b)return;gf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.g);collapse(b.dataset.g);});
+ ro.addEventListener("click",ev=>{const b=ev.target.closest("[data-ev]");if(b)openShow(b.dataset.ev);});
+}
+
+// mobile menu
+{const m=document.getElementById("menu"),btn=document.getElementById("menuBtn");
+ const open=()=>{m.hidden=false;btn.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";document.getElementById("menuClose").focus();};
+ const close=()=>{m.hidden=true;btn.setAttribute("aria-expanded","false");document.body.style.overflow="";};
+ btn.addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);
+ m.addEventListener("click",ev=>{if(ev.target.closest(".menu-links a, #menuTix a"))close();});
+ document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!m.hidden)close();});
+ if(up[0]&&up[0].tickets)document.getElementById("menuTix").innerHTML=stub(up[0],"Get tickets · "+fmt(up[0].date,{month:"short",day:"numeric"}));}
+
+// sticky ticket bar on phones once the hero's ticket button scrolls away
+if(up[0]&&up[0].tickets){const e=up[0],bar=document.getElementById("tixbar"),mq=matchMedia("(max-width:760px)");
+ bar.innerHTML=`<div class="when">${esc(fmt(e.date,{weekday:"short",month:"short",day:"numeric"}))}<small>${esc(e.venue)} · ${esc(e.time)}</small></div>`+stub(e,"Tickets");
+ let heroVisible=true;
+ const sync=()=>{const on=mq.matches;bar.hidden=!on;document.body.classList.toggle("has-tixbar",on);bar.classList.toggle("on",on&&!heroVisible&&!dlg.open);};
+ new IntersectionObserver(([en])=>{heroVisible=en.isIntersecting;sync();}).observe(document.getElementById("heroCtas"));
+ mq.addEventListener("change",sync);dlg.addEventListener("close",sync);
+ const mo=new MutationObserver(sync);mo.observe(dlg,{attributes:true,attributeFilter:["open"]});sync();}
+
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));
+
+
+}
+</script>
+</body>
+</html>
