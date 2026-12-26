@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Basement Breakouts">
 <meta property="og:title" content="Basement Breakouts · Events for growing artists in NYC/NJ">
-<meta property="og:description" content="No pay to play. Next show: iParty with Basement Breakouts, Sat Dec 12 at Sugar Mouse NYC.">
+<meta property="og:description" content="No pay to play. Next up: Open Mic &amp; Jam Session, Fri Jan 8 at Harry's Records in Belmar, NJ.">
 <meta property="og:image" content="https://basementbreakouts.com/thumb.jpg">
 <meta property="og:url" content="https://basementbreakouts.com/">
 <link rel="canonical" href="https://basementbreakouts.com/">
@@ -550,6 +550,9 @@ const VENUES = {
 };
 const venueLink = v => VENUES[v] ? `<a class="venue-link" href="${esc(VENUES[v])}" target="_blank" rel="noopener">${esc(v)} ↗</a>` : esc(v);
 const EVENTS = [
+  {id:"jam-jan",date:"2027-01-08",time:"7–10pm",type:"Open jam",title:"Open Mic & Jam Session",venue:"Harry's Records",address:"905 Main St, Belmar, NJ",lineup:[],
+   flyers:["img/flyer-jam-jan.jpg"],signup:"https://ig.me/m/basementbreakoutsbooking",
+   blurb:"Calling all NJ artists: our next open mic and jam at Harry's Records. Open mic signups are open, so DM us for details. Come make new friends.",link:BB+"p/DhIvWs3FqVB/"},
   {id:"iparty",date:"2026-12-12",time:"6–10pm",type:"Show",title:"iParty with Basement Breakouts: A Y2K Night",
    venue:"Sugar Mouse NYC",address:"47 Third Ave, New York, NY 10003",price:"$20 presale · $25 door",from:"$20",
    lineup:[["Rhea Yadav"],["Cereal Monogamy"],["Jilly"],["Mardiana"],["Part Time Trauma"],["Isabella Paris"]],
@@ -602,10 +605,10 @@ if(up[0]){const e=up[0];
   document.getElementById("heroTitle").textContent=e.title;
   document.getElementById("heroWhere").innerHTML=`<b>${venueLink(e.venue)}</b> · ${esc(e.address)} · ${esc(e.time)}${e.price?` · ${esc(e.price)}`:""}`;
   document.getElementById("heroBill").innerHTML=e.lineup.map(([n])=>`<span>${esc(n)}</span>`).join("");
-  document.getElementById("heroCtas").innerHTML=(e.tickets?stub(e):"")+`<a class="btn sm" href="#past">Past shows</a>`;
+  document.getElementById("heroCtas").innerHTML=(e.tickets?stub(e):"")+(!e.tickets&&e.signup?`<a class="btn solid" href="${esc(e.signup)}">DM us to sign up</a>`:"")+(!e.tickets&&e.link?`<a class="btn sm" href="${esc(e.link)}">See the post</a>`:"")+`<a class="btn sm" href="#past">Past shows</a>`;
   const hi=document.getElementById("heroImg");hi.src=e.flyers[0];hi.alt=`Flyer: ${e.title}`;
-  document.getElementById("heroFlyer").href=e.tickets||"#top";
-  if(e.credit){const n=document.createElement("p");n.className="note";n.style.marginTop="18px";n.textContent=e.blurb+" "+e.credit;hero.appendChild(n);}
+  document.getElementById("heroFlyer").href=e.tickets||e.link||"#top";
+  if(e.credit||!e.lineup.length){const n=document.createElement("p");n.className="note";n.style.marginTop="18px";n.textContent=e.blurb+(e.credit?" "+e.credit:"");hero.appendChild(n);}
 } else {
   document.getElementById("heroDate").textContent="Soon";
   document.getElementById("heroTitle").textContent="Our next show drops on Instagram first.";
